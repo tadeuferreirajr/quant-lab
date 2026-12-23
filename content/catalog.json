@@ -1,0 +1,24 @@
+[
+  { "id": "statistics", "title": "Statistics for financial markets", "short": "Statistics",
+    "book": "Ruppert & Matteson, Statistics and Data Analysis for Financial Engineering, 2nd ed. (Springer, 2015)",
+    "lessons": [
+      { "id": "stats-returns", "title": "Returns and volatility drag", "level": "Basic", "file": "returns" },
+      { "id": "stats-tails", "title": "Distributions and heavy tails", "level": "Basic", "file": "tails" },
+      { "id": "stats-estimation", "title": "Why the mean is so hard to estimate", "level": "Intermediate", "file": "estimation" },
+      { "id": "stats-multiple-testing", "title": "Multiple testing and false backtests", "level": "Intermediate", "file": "multiple-testing" },
+      { "id": "stats-garch", "title": "Volatility clustering and GARCH", "level": "Advanced", "file": "garch" },
+      { "id": "stats-var", "title": "VaR, ES and how to reject a model", "level": "Advanced", "file": "var" },
+      { "title": "Bootstrap" }, { "title": "Correlation and copulas" }, { "title": "Regression and factor models" }, { "title": "Cointegration" }, { "title": "Bayesian statistics" }] },
+  { "id": "mathematics", "title": "Mathematics", "book": "Strang, Introduction to Linear Algebra; Boyd & Vandenberghe, Convex Optimization",
+    "lessons": [{ "title": "Eigenvalues and PCA" }, { "title": "Convex optimization and KKT" }, { "title": "Itô calculus" }, { "title": "PDEs and Feynman-Kac" }] },
+  { "id": "probability", "title": "Probability", "book": "Blitzstein & Hwang, Introduction to Probability; Shreve, Stochastic Calculus for Finance",
+    "lessons": [{ "title": "Conditional expectation" }, { "title": "The CLT and when it fails" }, { "title": "Martingales" }, { "title": "Brownian motion" }] },
+  { "id": "ml", "title": "Machine learning", "book": "James et al., An Introduction to Statistical Learning (Python); López de Prado, Advances in Financial Machine Learning",
+    "lessons": [{ "title": "Bias and variance" }, { "title": "Regularization" }, { "title": "Purged and embargoed cross-validation" }, { "title": "Trees and boosting" }] },
+  { "id": "portfolios", "title": "Portfolios", "book": "Palomar, Portfolio Optimization: Theory and Application (Cambridge, 2025)",
+    "lessons": [{ "title": "Efficient frontier and estimation error" }, { "title": "Covariance shrinkage" }, { "title": "Black-Litterman" }, { "title": "Risk parity" }] },
+  { "id": "derivatives", "title": "Derivatives", "book": "Hull, Options, Futures, and Other Derivatives; Wilmott, Paul Wilmott on Quantitative Finance",
+    "lessons": [{ "title": "Binomial tree" }, { "title": "Black-Scholes and delta hedging" }, { "title": "Implied volatility" }, { "title": "Monte Carlo and variance reduction" }] },
+  { "id": "risk", "title": "Risk", "book": "McNeil, Frey & Embrechts, Quantitative Risk Management, revised ed. (Princeton, 2015)",
+    "lessons": [{ "title": "Extreme value theory" }, { "title": "Filtered historical simulation" }, { "title": "Credit risk" }] }
+]
