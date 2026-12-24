@@ -31,7 +31,7 @@ function home() {
     <section class="band facts" id="facts"></section>
     <section class="band tracks">${phases.map(p => `<h2 class="phase" id="p-${slug(p)}">${p}</h2>${tracks.filter(t => t.phase === p).map(t => {
       const ready = t.lessons.filter(l => l.file), plan = t.lessons.filter(l => !l.file)
-      return `<div class="track" id="t-${t.id}"><div><h3>${t.module ? `<span>${t.module}</span>` : ''}${t.title}</h3><p class="book">${t.book}</p></div><div>${ready.length ? `<ol>${ready.map(l => `<li${done.has(l.id) ? ' class="done"' : ''}><a href="#${l.id}">${l.title}<small>${l.level}</small></a></li>`).join('')}</ol>` : ''}${plan.length ? `<ul class="plan">${plan.map(l => `<li>${l.title}</li>`).join('')}</ul>` : ''}</div></div>`
+      return `<div class="track" id="t-${t.id}"><div><h3><span>${tracks.indexOf(t) + 1}</span>${t.title}</h3><p class="book">${t.book}</p></div><div>${ready.length ? `<ol>${ready.map(l => `<li${done.has(l.id) ? ' class="done"' : ''}><a href="#${l.id}">${l.title}<small>${l.level}</small></a></li>`).join('')}</ol>` : ''}${plan.length ? `<ul class="plan">${plan.map(l => `<li>${l.title}</li>`).join('')}</ul>` : ''}</div></div>`
     }).join('')}`).join('')}</section>`
   vti().then(({ r, years }) => {
     const el = document.getElementById('hero'); if (!el) return
