@@ -9,6 +9,16 @@
       {"title": "Random variables and moments"},
       {"title": "Conditional expectation"},
       {"title": "The CLT and when it fails"}] },
+  { "phase": "Foundations", "id": "statistics", "title": "Statistics",
+    "book": "Ruppert & Matteson, Statistics and Data Analysis for Financial Engineering, 2nd ed. (Springer, 2015)",
+    "lessons": [
+      {"id": "stats-returns", "title": "Returns and volatility drag", "level": "Basic", "file": "returns"},
+      {"id": "stats-tails", "title": "Distributions and heavy tails", "level": "Basic", "file": "tails"},
+      {"id": "stats-estimation", "title": "Why the mean is so hard to estimate", "level": "Intermediate", "file": "estimation"},
+      {"id": "stats-multiple-testing", "title": "Multiple testing and false backtests", "level": "Intermediate", "file": "multiple-testing"},
+      {"title": "Maximum likelihood"},
+      {"title": "Bootstrap"},
+      {"title": "Time series: AR, MA and stationarity"}] },
   { "phase": "Foundations", "id": "stochastic-calculus", "title": "Stochastic calculus",
     "book": "Shreve, Stochastic Calculus for Finance II (Springer, 2004)",
     "lessons": [
@@ -19,16 +29,6 @@
       {"title": "Stochastic differential equations: GBM and OU"},
       {"title": "Martingales and filtrations"},
       {"title": "Change of measure and Girsanov"}] },
-  { "phase": "Portfolio and risk", "id": "statistics", "title": "Statistics",
-    "book": "Ruppert & Matteson, Statistics and Data Analysis for Financial Engineering, 2nd ed. (Springer, 2015)",
-    "lessons": [
-      {"id": "stats-returns", "title": "Returns and volatility drag", "level": "Basic", "file": "returns"},
-      {"id": "stats-tails", "title": "Distributions and heavy tails", "level": "Basic", "file": "tails"},
-      {"id": "stats-estimation", "title": "Why the mean is so hard to estimate", "level": "Intermediate", "file": "estimation"},
-      {"id": "stats-multiple-testing", "title": "Multiple testing and false backtests", "level": "Intermediate", "file": "multiple-testing"},
-      {"title": "Maximum likelihood"},
-      {"title": "Bootstrap"},
-      {"title": "Time series: AR, MA and stationarity"}] },
   { "phase": "Portfolio and risk", "id": "portfolio-management", "title": "Portfolio management",
     "book": "Palomar, Portfolio Optimization: Theory and Application (Cambridge, 2025)",
     "lessons": [

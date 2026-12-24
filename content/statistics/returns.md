@@ -20,13 +20,15 @@ Raise σ to 60% and watch: the mean does not move, while the median collapses.
 
 ## Where σ²/2 comes from
 
-Suppose the price follows $dP/P=\mu\,dt+\sigma\,dW$. By Itô's lemma,
+Expand the log return to second order:
 
-$$d\ln P=\left(\mu-\tfrac{\sigma^2}{2}\right)dt+\sigma\,dW$$
+$$r=\ln(1+R)\approx R-\tfrac12R^2\quad\Rightarrow\quad\mathbb E[r]\approx\mathbb E[R]-\tfrac12\sigma^2$$
 
-so $P_T/P_0$ is lognormal, with
+for small returns, whatever their distribution. If log returns are also i.i.d. Normal, the result is exact. Let $\ln(P_T/P_0)\sim N(gT,\sigma^2T)$. The exponential of a Normal has median $e^{gT}$ and mean
 
-$$\mathbb E\!\left[\frac{P_T}{P_0}\right]=e^{\mu T},\qquad \operatorname{median}\!\left[\frac{P_T}{P_0}\right]=e^{(\mu-\sigma^2/2)T}$$
+$$\mathbb E\!\left[\frac{P_T}{P_0}\right]=e^{gT+\sigma^2T/2}=e^{\mu T},\qquad \mu=g+\tfrac{\sigma^2}{2}$$
+
+so the mean grows at $\mu$ and the median at $g=\mu-\sigma^2/2$.
 
 A few enormous paths hold up the mean. By the law of large numbers, the growth rate of **a single** path converges to $\mu-\sigma^2/2$, not to $\mu$.
 
