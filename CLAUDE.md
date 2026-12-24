@@ -16,5 +16,6 @@ The site is in English. New lesson = 1 Markdown file + 1 line in `content/catalo
 - Never use course material (lecture notes, labs, exams) from any certification program, nor its module names.
 - No exercises or quizzes in lessons.
 - Simulations are the site's focus: show the model working, then failing on real data.
+- A new file in `lib/` must be added to `libs` in `index.html`, or browsers may run a stale copy.
 - Clean screens, no superfluous explanatory notes.
 - Before committing: `npm test && python3 tests/test_lessons.py`.

@@ -7,7 +7,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="style.css">
+<script>
+// GitHub Pages caches files for 10 minutes. A stamp per visit keeps code, styles and lessons in step.
+const stamp = '?t=' + Date.now(), libs = ['stats', 'plot', 'sim', 'data']
+document.write(`<link rel="stylesheet" href="style.css${stamp}"><script type="importmap">${JSON.stringify({ imports: Object.fromEntries(libs.map(n => [`./lib/${n}.js`, `./lib/${n}.js${stamp}`])) })}<\/script>`)
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23e4002b' d='M0 0h8v8H0z'/%3E%3Cpath stroke='white' d='M2 2v4M4 1v6M6 3v2'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -15,6 +19,6 @@
 <main id="main" tabindex="-1"></main>
 <script src="vendor/katex/katex.min.js"></script>
 <script src="vendor/markdown-it.min.js"></script>
-<script type="module">import('./app.js?t=' + Date.now())</script>
+<script type="module">import('./app.js' + stamp)</script>
 </body>
 </html>

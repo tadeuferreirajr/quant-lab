@@ -59,7 +59,7 @@ async function lesson(l) {
     b.onclick = () => navigator.clipboard.writeText(p.textContent).then(() => b.textContent = 'Copied', () => b.textContent = 'Could not copy')
     p.replaceWith(w); w.append(p, b)
   }
-  for (const el of main.querySelectorAll('[data-sim]')) import(`./sims/${el.dataset.sim}.js`).then(m => mount(el, m.default)).catch(e => { console.error(e); el.innerHTML = '<p class="err">The simulation did not load. Reload the page.</p>' })
+  for (const el of main.querySelectorAll('[data-sim]')) import(`./sims/${el.dataset.sim}.js${stamp}`).then(m => mount(el, m.default)).catch(e => { console.error(e); el.innerHTML = '<p class="err">The simulation did not load. Reload the page.</p>' })
 }
 
 const fail = e => { console.error(e); main.innerHTML = '<div class="band"><p class="err">The content did not load. Reload the page.</p></div>' }
