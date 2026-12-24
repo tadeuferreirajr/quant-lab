@@ -8,7 +8,7 @@ const text = async u => { const r = await fetch(u); if (!r.ok) throw Error(`${u}
 const tracks = JSON.parse(await text('content/catalog.json'))
 const lessons = tracks.flatMap(t => t.lessons.filter(l => l.file).map(l => ({ ...l, track: t })))
 
-const phases = [...new Set(tracks.map(t => t.phase))], slug = s => s.toLowerCase()
+const phases = [...new Set(tracks.map(t => t.phase))], slug = s => s.toLowerCase().replaceAll(' ', '-')
 
 const KEY = 'quantlab.done'
 let done = new Set(); try { done = new Set(JSON.parse(localStorage.getItem(KEY) ?? '[]')) } catch {}
@@ -31,7 +31,7 @@ function home() {
     <section class="band facts" id="facts"></section>
     <section class="band tracks">${phases.map(p => `<h2 class="phase" id="p-${slug(p)}">${p}</h2>${tracks.filter(t => t.phase === p).map(t => {
       const ready = t.lessons.filter(l => l.file), plan = t.lessons.filter(l => !l.file)
-      return `<div class="track" id="t-${t.id}"><div><h3><span>${tracks.indexOf(t) + 1}</span>${t.title}</h3><p class="book">${t.book}</p></div><div>${ready.length ? `<ol>${ready.map(l => `<li${done.has(l.id) ? ' class="done"' : ''}><a href="#${l.id}">${l.title}<small>${l.level}</small></a></li>`).join('')}</ol>` : ''}${plan.length ? `<ul class="plan">${plan.map(l => `<li>${l.title}</li>`).join('')}</ul>` : ''}</div></div>`
+      return `<div class="track" id="t-${t.id}"><div><h3>${t.module ? `<span>${t.module}</span>` : ''}${t.title}</h3><p class="book">${t.book}</p></div><div>${ready.length ? `<ol>${ready.map(l => `<li${done.has(l.id) ? ' class="done"' : ''}><a href="#${l.id}">${l.title}<small>${l.level}</small></a></li>`).join('')}</ol>` : ''}${plan.length ? `<ul class="plan">${plan.map(l => `<li>${l.title}</li>`).join('')}</ul>` : ''}</div></div>`
     }).join('')}`).join('')}</section>`
   vti().then(({ r, years }) => {
     const el = document.getElementById('hero'); if (!el) return
@@ -49,7 +49,7 @@ async function lesson(l) {
   const html = render(await text(`content/${l.track.id}/${l.file}.md`))
   if (location.hash.slice(1) !== l.id) return
   main.innerHTML = `<div class="band lesson"><nav class="side" aria-label="Lessons"><ol>${sib.map(x => `<li><a href="#${x.id}"${x.id === l.id ? ' aria-current="page"' : ''}>${x.title}</a></li>`).join('')}</ol></nav>
-    <article class="prose"><div class="level">${l.track.title}, ${l.level.toLowerCase()}</div><h1>${l.title}</h1>${html}
+    <article class="prose"><div class="level">${l.track.title}, ${l.level.toLowerCase()} level</div><h1>${l.title}</h1>${html}
     <div class="pager">${prev ? `<a href="#${prev.id}">Previous: ${prev.title}</a>` : ''}<button type="button" id="done"></button>${next ? `<a href="#${next.id}">Next: ${next.title}</a>` : ''}</div></article></div>`
   const label = () => { document.getElementById('done').textContent = done.has(l.id) ? 'Mark as not done' : 'Mark as done' }
   label(); document.getElementById('done').onclick = () => { toggle(l.id); label() }
