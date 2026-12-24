@@ -36,7 +36,7 @@ for name, n, q in [("daily", 252, p), ("monthly", 12, p.resample("ME").last())]:
 
 With 25 years of daily data, the 95% interval for the annual log return runs from 1.8% to 16.6%. An optimizer cannot do anything useful with that.
 
-Note that annualized monthly volatility (15.3%) is well below the daily figure (19.0%). If returns were i.i.d., the two would agree up to sampling error. The $\sqrt T$ rule is an assumption, not a fact.
+Note that annualized monthly volatility (15.3%) is well below the daily figure (19.0%). If returns were i.i.d., the two would agree up to sampling error. The $\sqrt T$ rule is an assumption, not a fact. But the gap is not proof of mean reversion either: the variance ratio test in [From random walk to Brownian motion](#brownian-motion) shows how weak the evidence is.
 
 The correct reading is that 95% of intervals **built this way** contain μ. It is not "there is a 95% probability that μ is in this interval"; that statement requires a Bayesian prior.
 

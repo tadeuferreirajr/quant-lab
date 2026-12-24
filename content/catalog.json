@@ -12,7 +12,7 @@
   { "phase": "Foundations", "id": "stochastic-calculus", "title": "Stochastic calculus",
     "book": "Shreve, Stochastic Calculus for Finance II (Springer, 2004)",
     "lessons": [
-      {"title": "From random walk to Brownian motion"},
+      {"id": "brownian-motion", "title": "From random walk to Brownian motion", "level": "Intermediate", "file": "brownian-motion"},
       {"title": "The binomial model and risk neutrality"},
       {"title": "Transition densities: Fokker-Planck and Kolmogorov"},
       {"title": "Itô's lemma and the Itô integral"},
