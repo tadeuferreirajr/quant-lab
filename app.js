@@ -4,7 +4,7 @@ import { vti } from './lib/data.js'
 import { mean, std, normCdf } from './lib/stats.js'
 
 const main = document.getElementById('main'), md = markdownit({ html: true, typographer: false })
-const text = async u => { const r = await fetch(u); if (!r.ok) throw Error(`${u}: ${r.status}`); return r.text() }
+const text = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw Error(`${u}: ${r.status}`); return r.text() }
 const tracks = JSON.parse(await text('content/catalog.json'))
 const lessons = tracks.flatMap(t => t.lessons.filter(l => l.file).map(l => ({ ...l, track: t })))
 
