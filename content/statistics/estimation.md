@@ -40,20 +40,6 @@ Note that annualized monthly volatility (15.3%) is well below the daily figure (
 
 The correct reading is that 95% of intervals **built this way** contain μ. It is not "there is a 95% probability that μ is in this interval"; that statement requires a Bayesian prior.
 
-## Exercise
-
-A manager has a true Sharpe ratio of 0.5. How many years of track record are needed to reject zero skill with 80% power, in a one-sided 5% test?
-
-<details><summary>Solution</summary>
-
-The $t$ statistic has mean $0.5\sqrt T$ and standard deviation 1. We need $0.5\sqrt T=z_{0.95}+z_{0.80}=1.645+0.842$, which gives
-
-$$T=\left(\frac{2.487}{0.5}\right)^2\approx24.7\text{ years}$$
-
-With $T=(1.645/0.5)^2\approx10.8$ years, power is only 50%. Using "t = critical value" as a sample-size rule means accepting that you will be wrong half the time.
-
-</details>
-
 ## Sources
 
 - Merton (1980), *On Estimating the Expected Return on the Market*.

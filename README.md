@@ -1,6 +1,6 @@
 # Quant Lab
 
-Interactive quantitative finance course: simulations, derivations, Python code and solved exercises. Static site, no build step, no server.
+Interactive quantitative finance course: simulations, derivations and Python code. Static site, no build step, no server.
 
 ## Run locally
 

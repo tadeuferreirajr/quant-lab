@@ -48,18 +48,6 @@ assert abs((mu - g) - var / 2) < 5e-4
 
 The observed gap, 1.81% a year, matches $\sigma^2/2$.
 
-## Exercise
-
-An asset returns +50% or −40% each period, with probability ½ each. Should you leave all your wealth in it for 100 periods?
-
-<details><summary>Solution</summary>
-
-The arithmetic mean is +5% per period. Growth, however, is $\sqrt{1.5\times0.6}-1=-5.1\%$. After 100 periods, the median is $0.9^{50}\approx0.5\%$ of the initial capital.
-
-The expected value, $1.05^{100}\approx132\times$, is real, but it comes from extremely rare paths. The right answer is not "don't invest" but **don't invest everything**: maximizing $\tfrac12\ln(1+0.5f)+\tfrac12\ln(1-0.4f)$ gives $f^*=25\%$.
-
-</details>
-
 ## Sources
 
 - Ruppert & Matteson, ch. 2 (*Returns*).

@@ -45,18 +45,6 @@ print(f"naive {(p < 0.05).sum()}  Bonferroni {(p < 0.05 / N).sum()}  BH {bh(p)}"
 
 No correction fixes a **wrong count**. Every parameter you tuned, asset you dropped and period you chose is a trial, including the ones you did not write down.
 
-## Exercise
-
-You tested 45 independent variations on 5 years of data, and the best had a Sharpe of 1.0. What should you conclude?
-
-<details><summary>Solution</summary>
-
-The term in brackets is 2.24 for $N=45$, and $2.24/\sqrt5\approx1.0$. The result is exactly what **zero skill** would be expected to produce.
-
-The naive p-value is $P(Z>\sqrt5)=1.3\%$. The Šidák one is $1-(1-0.0127)^{45}\approx44\%$.
-
-</details>
-
 ## Sources
 
 - Bailey & López de Prado (2014), *The Deflated Sharpe Ratio*.

@@ -84,22 +84,6 @@ Failing to reject is not proof of a random walk. It means 25 years of data canno
 
 Remember also that Brownian motion has Gaussian, independent increments. VTI's heavy tails and volatility clustering reject both. It is the foundation that better models modify, not a description of prices.
 
-## Exercise
-
-Let $Z\sim N(0,1)$ be drawn once, and define $B(t)=\sqrt t\,Z$. For every $t$, $B(t)\sim N(0,t)$, exactly like $W(t)$, and its paths are continuous. Is $B$ a Brownian motion?
-
-<details><summary>Solution</summary>
-
-No. For $s<t$,
-
-$$\operatorname{Var}[B(t)-B(s)]=(\sqrt t-\sqrt s)^2\neq t-s\quad(s>0)$$
-
-The increments are not independent either: once you see $B(s)$, you know $Z$ and therefore the whole future. The path is a smooth curve for $t>0$, with zero quadratic variation.
-
-The lesson: matching the distribution at **each date** does not pin down a process. The joint distribution across dates does. This matters in practice, since two models calibrated to the same European options can price path-dependent options differently.
-
-</details>
-
 ## Sources
 
 - Shreve, *Stochastic Calculus for Finance II*, ch. 3 (*Brownian Motion*).

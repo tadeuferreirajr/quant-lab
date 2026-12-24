@@ -21,7 +21,7 @@ so a GARCH(1,1) is an **ARMA(1,1) in $r_t^2$**. With $p=\alpha+\beta$, it follow
 - Half-life of a shock: $\ln(1/2)/\ln p$.
 - Kurtosis with Normal $z$: $3\,\dfrac{1-p^2}{1-p^2-2\alpha^2}$, if the denominator is positive.
 
-Gaussian shocks produce heavy tails, through the same mixture as in the exercise of the lesson on tails.
+Even with Gaussian shocks the tails are heavy: mixing Normals with different variances always produces excess kurtosis.
 
 ## Estimation
 
@@ -58,20 +58,6 @@ assert 0.95 < a + b < 1 and kurt(z) < kurt(r)
 The standardized residuals still have kurtosis above 3: volatility dynamics explain part of the tail, not all of it. In practice, $z_t$ is therefore given a t distribution.
 
 Symmetric GARCH also ignores that falls raise volatility more than rises do. GJR-GARCH and EGARCH address this.
-
-## Exercise
-
-With $p=0.98$ and tomorrow's variance at 4 times its long-run level, what is the average variance forecast for the next 21 days? Compare it with $\sqrt{21}$ scaling.
-
-<details><summary>Solution</summary>
-
-$\mathbb E_t[\sigma^2_{t+h}]=\bar\sigma^2+p^{h-1}(\sigma^2_{t+1}-\bar\sigma^2)$. The average over $H=21$ days is
-
-$$\bar\sigma^2\left[1+3\cdot\frac{1-p^{21}}{21(1-p)}\right]=\bar\sigma^2\,[1+3\times0.823]\approx3.47\,\bar\sigma^2$$
-
-The square-root-of-time rule uses $4\,\bar\sigma^2$ and overstates volatility over the period by about 7% ($\sqrt{4/3.47}$). In a calm market the error reverses: the rule **understates** risk.
-
-</details>
 
 ## Sources
 

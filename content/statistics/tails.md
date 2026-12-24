@@ -41,20 +41,6 @@ The fit gives $\nu\approx2.7$. Under this model the population kurtosis is infin
 
 One important caveat: this ν treats the data as i.i.d. and mixes calm periods with crises. Part of the tail comes from volatility changing over time. Estimators that look only at the tail, such as Hill's, usually give indices between 3 and 5 for equities.
 
-## Exercise
-
-Let $r=\sqrt V\,Z$, with $Z\sim N(0,1)$ independent of $V>0$. Show that $r$ has excess kurtosis whenever $V$ is not constant.
-
-<details><summary>Solution</summary>
-
-$\mathbb E[r^2]=\mathbb E[V]$ and $\mathbb E[r^4]=3\,\mathbb E[V^2]$. Then
-
-$$\frac{\mathbb E[r^4]}{\mathbb E[r^2]^2}-3=3\,\frac{\operatorname{Var}(V)}{\mathbb E[V]^2}>0$$
-
-Uncertain volatility is enough to generate excess kurtosis, with no jumps and with Gaussian shocks. Student's t is the case where $V$ follows an inverse gamma.
-
-</details>
-
 ## Sources
 
 - Ruppert & Matteson, chs. 4 (*Exploratory Data Analysis*) and 5 (*Modeling Univariate Distributions*).

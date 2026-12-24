@@ -51,22 +51,8 @@ for c in (0.95, 0.99):
 
 Over the full sample, Normal VaR at 95% is **higher** than historical VaR (1.94% against 1.81%); at 99% it is lower (2.75% against 3.42%). Heavy tails come with a more concentrated center, and the curves cross. Validating a model only at 95% can hide exactly the risk that matters.
 
-## Exercise
-
-Two independent bonds each lose 100 with probability 4% and zero otherwise. Compute the 95% VaR and ES of each one, and of the portfolio holding both.
-
-<details><summary>Solution</summary>
-
-**Individually:** $P(L=0)=96\%\ge95\%$, so VaR = 0. $\text{ES}=(0.04\times100)/0.05=80$.
-
-**Portfolio:** $P(L=0)=0.96^2=92.2\%<95\%$, so VaR = 100. For ES, the worst 5% consists of 0.16% with a loss of 200 and 4.84% with a loss of 100: $\text{ES}=(0.32+4.84)/0.05=103.2$.
-
-The portfolio VaR (100) exceeds the sum of the individual ones (0): it penalizes diversification. VaR is **not subadditive** in general. ES is: $103.2\le160$.
-
-</details>
-
 ## Sources
 
 - Ruppert & Matteson, ch. 19 (*Risk Management*).
 - McNeil, Frey & Embrechts, *Quantitative Risk Management*.
-- Artzner et al. (1999), *Coherent Measures of Risk*; Kupiec (1995); Christoffersen (1998).
+- Kupiec (1995); Christoffersen (1998).
