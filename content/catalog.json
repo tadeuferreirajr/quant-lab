@@ -50,6 +50,7 @@
   { "phase": "Derivatives", "id": "option-pricing", "title": "Option pricing",
     "book": "Hull, Options, Futures, and Other Derivatives; Wilmott, Paul Wilmott on Quantitative Finance",
     "lessons": [
+      {"id": "option-simulator", "title": "Option simulator", "level": "Basic", "file": "option-simulator"},
       {"title": "Black-Scholes and delta hedging"},
       {"title": "The Greeks"},
       {"title": "Pricing by expectation: Feynman-Kac"},

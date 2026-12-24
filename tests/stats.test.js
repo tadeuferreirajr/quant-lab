@@ -17,3 +17,14 @@ test('incremental VaR = direct computation', () => {
   for (const i of [START, 2500, r.length - 1]) { const a = r.slice(i - 250, i); near(v[i - START], S.quantile(a, .01), 1e-9); near(w[i - START], S.mean(a) + S.std(a) * S.normInv(.01), 1e-6) }
 })
 test('kupiec/christoffersen', () => { near(S.kupiec(10, 1000, .01), 1, 1e-6); assert.ok(S.kupiec(30, 1000, .01) < 1e-5); const h = Array(1000).fill(0); for (let i = 500; i < 520; i++) h[i] = 1; assert.ok(S.christoffersen(h) < 1e-10) })
+test('blackScholes: price against integration, Greeks against finite differences', () => {
+  const P = (...a) => S.blackScholes(...a).price
+  for (const [s, k, T, r, v, sign, y] of ref.bs) {
+    near(P(s, k, T, r, v, sign), y, 1e-7)
+    const o = S.blackScholes(s, k, T, r, v, sign), h = .01, ok = (a, b) => assert.ok(Math.abs(a - b) < 1e-3 * Math.max(1, Math.abs(b)), `${a} != ${b}`)
+    ok((P(s + h, k, T, r, v, sign) - P(s - h, k, T, r, v, sign)) / (2 * h), o.delta)
+    ok((P(s + h, k, T, r, v, sign) - 2 * o.price + P(s - h, k, T, r, v, sign)) / h ** 2, o.gamma)
+    ok((P(s, k, T, r, v + 1e-4, sign) - P(s, k, T, r, v - 1e-4, sign)) / 2e-4, o.vega)
+    ok(-(P(s, k, T + 1e-5, r, v, sign) - P(s, k, T - 1e-5, r, v, sign)) / 2e-5, o.theta)
+  }
+})
