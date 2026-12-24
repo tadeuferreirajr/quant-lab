@@ -23,12 +23,13 @@ h1{font-size:clamp(32px,5vw,52px)}
 .facts span{font-size:15px}
 .track{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;border-top:3px solid var(--ink);padding-block:28px 44px}
 .tracks{padding-block:56px 24px}
-.track h2{font-size:26px}.track .book{color:var(--mute);font-size:14px;line-height:1.45;margin:10px 0 0;max-width:36ch}
+.phase{font-size:clamp(32px,4.4vw,46px);padding:36px 0 22px}.phase:first-child{padding-top:0}
+.track h3{font-size:24px;display:flex;gap:14px}.track h3 span{color:var(--red);min-width:1.3em;flex:none}.track .book{color:var(--mute);font-size:14px;line-height:1.45;margin:10px 0 0;max-width:36ch}
 .track ol{list-style:none;margin:0;padding:0}
 .track li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:20px;font-weight:600;line-height:1.3}
 .track li a:hover{color:var(--red)}.track li small{font-size:14px;font-weight:400;color:var(--mute)}
 .track li.done a::after{content:"Done";grid-column:1/-1;font-size:14px;font-weight:400;color:var(--red);margin-top:-10px}
-.track .plan{color:var(--mute);font-size:15px;margin:14px 0 0}.track .plan:first-child{margin-top:4px}
+.track .plan{list-style:none;padding:0;margin:14px 0 0;color:var(--mute);font-size:16px;line-height:1.35;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 32px}.track .plan:first-child{margin-top:3px}
 @media(max-width:760px){.track{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.facts span{font-size:13px;line-height:1.3;display:block;margin-top:4px}}
 
 .lesson{display:grid;grid-template-columns:230px minmax(0,820px);gap:clamp(32px,5vw,88px);padding-block:36px 80px}

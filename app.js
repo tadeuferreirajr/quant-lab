@@ -8,6 +8,8 @@ const text = async u => { const r = await fetch(u); if (!r.ok) throw Error(`${u}
 const tracks = JSON.parse(await text('content/catalog.json'))
 const lessons = tracks.flatMap(t => t.lessons.filter(l => l.file).map(l => ({ ...l, track: t })))
 
+const phases = [...new Set(tracks.map(t => t.phase))], slug = s => s.toLowerCase()
+
 const KEY = 'quantlab.done'
 let done = new Set(); try { done = new Set(JSON.parse(localStorage.getItem(KEY) ?? '[]')) } catch {}
 const toggle = id => { done.has(id) ? done.delete(id) : done.add(id); try { localStorage.setItem(KEY, JSON.stringify([...done])) } catch {} }
@@ -27,10 +29,10 @@ function home() {
   main.innerHTML = `<section class="hero"><div class="band"><h1>Quantitative Finance</h1>
     <p>Tadeu Ferreira, CQF</p></div><div class="bleed" id="hero"></div></section>
     <section class="band facts" id="facts"></section>
-    <section class="band tracks">${tracks.map(t => {
+    <section class="band tracks">${phases.map(p => `<h2 class="phase" id="p-${slug(p)}">${p}</h2>${tracks.filter(t => t.phase === p).map(t => {
       const ready = t.lessons.filter(l => l.file), plan = t.lessons.filter(l => !l.file)
-      return `<div class="track" id="t-${t.id}"><div><h2>${t.title}</h2><p class="book">${t.book}</p></div><div>${ready.length ? `<ol>${ready.map(l => `<li${done.has(l.id) ? ' class="done"' : ''}><a href="#${l.id}">${l.title}<small>${l.level}</small></a></li>`).join('')}</ol>` : ''}<p class="plan">Coming: ${plan.map(l => l.title).join(', ')}</p></div></div>`
-    }).join('')}</section>`
+      return `<div class="track" id="t-${t.id}"><div><h3><span>${tracks.indexOf(t) + 1}</span>${t.title}</h3><p class="book">${t.book}</p></div><div>${ready.length ? `<ol>${ready.map(l => `<li${done.has(l.id) ? ' class="done"' : ''}><a href="#${l.id}">${l.title}<small>${l.level}</small></a></li>`).join('')}</ol>` : ''}${plan.length ? `<ul class="plan">${plan.map(l => `<li>${l.title}</li>`).join('')}</ul>` : ''}</div></div>`
+    }).join('')}`).join('')}</section>`
   vti().then(({ r, years }) => {
     const el = document.getElementById('hero'); if (!el) return
     const m = mean(r), s = std(r), k = m - 4 * s, bad = r.map((x, i) => [years[i], x]).filter(p => p[1] < k), i = r.indexOf(Math.min(...r)), n = nf(1)
@@ -66,5 +68,5 @@ function route() {
   if (l) { lesson(l).then(() => scrollTo(0, 0)).catch(fail); return }
   home(); const t = document.getElementById(h); t ? t.scrollIntoView() : scrollTo(0, 0)
 }
-document.getElementById('nav').innerHTML = tracks.map(t => `<a href="#t-${t.id}">${t.short ?? t.title}</a>`).join('')
+document.getElementById('nav').innerHTML = phases.map(p => `<a href="#p-${slug(p)}">${p}</a>`).join('')
 addEventListener('hashchange', route); route()

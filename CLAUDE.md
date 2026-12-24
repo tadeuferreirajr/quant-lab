@@ -1,6 +1,6 @@
 # Extending Quant Lab
 
-The site is in English. New lesson = 1 Markdown file + 1 line in `content/catalog.json` + (optional) 1 file in `sims/`. No need to read `lib/` or `app.js`.
+The site is in English. New lesson = 1 Markdown file + 1 line in `content/catalog.json` + (optional) 1 file in `sims/`. `catalog.json` lists tracks in study order, grouped by `phase`; a lesson without `file` is planned. Keep existing lesson `id`s: they are public URLs. No need to read `lib/` or `app.js`.
 
 **Lesson** (`content/<track>/<file>.md`): opens with a paragraph stating the conclusion (no title, it comes from the catalog). Then `##` Simulation, derived math, Python, Exercise with `<details><summary>Solution</summary>` (blank line before and after the content), Sources with the anchor book's chapter. Formulas: `$...$` and `$$...$$`. Simulation: `<div data-sim="name"></div>`.
 

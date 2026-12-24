@@ -14,7 +14,7 @@ python3 tests/test_lessons.py # runs the Python in every lesson
 
 | Path | Contents |
 |---|---|
-| `content/catalog.json` | Tracks, anchor books and lessons (those without `file` show as "Coming") |
+| `content/catalog.json` | Tracks, anchor books and lessons in study order (those without `file` are planned) |
 | `content/<track>/*.md` | Lessons in Markdown with LaTeX |
 | `sims/*.js` | One simulation per file |
 | `lib/` | Statistics, charts and the simulation frame |
