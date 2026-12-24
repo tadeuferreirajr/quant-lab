@@ -24,8 +24,8 @@ export function render(src) {
 
 function home() {
   document.title = 'Quant Lab'
-  main.innerHTML = `<section class="hero"><div class="band"><h1>Quantitative finance, tested against real data</h1>
-    <p>Each vertical line is one daily VTI return, 2001 to 2026. Red marks falls beyond 4 standard deviations.</p></div><div class="bleed" id="hero"></div></section>
+  main.innerHTML = `<section class="hero"><div class="band"><h1>Quantitative Finance</h1>
+    <p>Tadeu Ferreira, CQF</p></div><div class="bleed" id="hero"></div></section>
     <section class="band facts" id="facts"></section>
     <section class="band tracks">${tracks.map(t => {
       const ready = t.lessons.filter(l => l.file), plan = t.lessons.filter(l => !l.file)
@@ -37,7 +37,7 @@ function home() {
     plot(el, { bare: true, h: el.clientHeight, x: [years[0], years.at(-1)], y: [-.13, .13], alt: 'VTI daily returns', marks: [
       { t: 'needles', w: 1, pts: r.map((x, j) => [years[j], x]) }, { t: 'needles', w: 3, c: 'red', pts: bad },
       { t: 'text', x: years[i], y: r[i], dx: -10, dy: -2, a: 'end', c: 'red', s: `${n((Math.exp(r[i]) - 1) * 100)}% on Mar 16, 2020` }] })
-    document.getElementById('facts').innerHTML = [[nf()(r.length), 'trading days'], [bad.length, 'falls beyond 4σ'], [n(r.length * normCdf(-4)), 'expected under the Normal']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')
+    document.getElementById('facts').innerHTML = [[nf()(r.length), 'VTI daily returns, 2001 to 2026'], [bad.length, 'falls beyond 4σ'], [n(r.length * normCdf(-4)), 'expected under the Normal']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')
   }).catch(fail)
 }
 

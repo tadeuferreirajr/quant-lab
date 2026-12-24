@@ -16,7 +16,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 
 .hero{padding-top:clamp(20px,3vw,44px)}
 .hero h1{max-width:22ch}
-.hero p{max-width:62ch;margin:16px 0 0;color:var(--mute)}
+.hero p{margin:12px 0 0;font-size:21px;color:var(--mute)}
 .bleed{margin-top:8px;height:clamp(240px,42vh,400px)}
 .facts{background:var(--red);color:light-dark(#fff,#0e0e0e);display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 32px;padding-block:22px}
 .facts b{display:block;font-size:clamp(28px,4.4vw,52px);line-height:1;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums}
